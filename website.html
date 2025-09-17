@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduVators - Learn & Save the Planet</title>
+  <style>
+    /* Basic Reset & Fonts */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #f0f8f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #2d6a4f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      color: #d8f3dc;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7') center/cover no-repeat;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      background-color: #52b788;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #40916c;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      flex: 1 1 250px;
+      text-align: center;
+    }
+
+    .quiz-box {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    footer {
+      background-color: #2d6a4f;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>EduVators: Learn Green, Live Clean</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Gamify Your Environmental Education</h1>
+      <p>Interactive learning for students and colleges</p>
+      <button class="btn" onclick="scrollToQuiz()">Start Learning</button>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About EduVators</h2>
+    <p>EduVators is a gamified educational platform focused on environmental awareness. We combine learning and gaming to help students understand climate change, sustainability, and green practices in a fun and engaging way.</p>
+  </section>
+
+  <section id="features">
+    <h2 style="text-align:center;">Key Features</h2>
+    <div class="features">
+      <div class="card">
+        <h3>🎮 Gamified Learning</h3>
+        <p>Play quizzes, unlock achievements, and compete with classmates while learning.</p>
+      </div>
+      <div class="card">
+        <h3>🌿 Eco Challenges</h3>
+        <p>Complete real-world environmental tasks to earn points and badges.</p>
+      </div>
+      <div class="card">
+        <h3>📊 Progress Tracker</h3>
+        <p>Track your environmental impact and knowledge growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="quiz-box">
+    <h2>Mini Quiz: Test Your Eco IQ!</h2>
+    <p>What gas do trees absorb from the atmosphere?</p>
+    <button class="btn" onclick="checkAnswer('A')">A. Oxygen</button>
+    <button class="btn" onclick="checkAnswer('B')">B. Carbon Dioxide</button>
+    <button class="btn" onclick="checkAnswer('C')">C. Nitrogen</button>
+    <p id="quiz-result" style="margin-top: 15px; font-weight: bold;"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 EduVators. Built for a greener tomorrow.</p>
+  </footer>
+
+  <script>
+    function scrollToQuiz() {
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function checkAnswer(option) {
+      const result = document.getElementById('quiz-result');
+      if (option === 'B') {
+        result.textContent = '✅ Correct! Trees absorb CO₂.';
+        result.style.color = 'green';
+      } else {
+        result.textContent = '❌ Incorrect. Try again!';
+        result.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>
